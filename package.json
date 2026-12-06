@@ -1,0 +1,11 @@
+{
+  "name": "lyrics-player",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Статический музыкальный плеер с синхронизированными текстами для GitHub Pages",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && python3 -m http.server 8080"
+  }
+}

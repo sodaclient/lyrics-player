@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>моя мама умерла от передоза.</title>
+    <meta
+      name="description"
+      content="пися жопа сися кака не люблю читать в таком темпе я чуть не накакал"
+    />
+    <meta name="theme-color" content="#0b0c0e" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a45'/%3E%3Cpath d='M12 22V11l10-2v11' stroke='%23170a04' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='10' cy='22' r='2.5' fill='%23170a04'/%3E%3Ccircle cx='20' cy='20' r='2.5' fill='%23170a04'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <button class="lib-toggle" id="lib-toggle" type="button" aria-label="Открыть библиотеку">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+      </button>
+      <div class="lib-backdrop" id="lib-backdrop"></div>
+
+      <aside class="library" id="sidebar" aria-label="Библиотека">
+        <div class="lib-head">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 18V6l10-2v11" />
+                <circle cx="7" cy="18" r="2.2" />
+                <circle cx="17" cy="15" r="2.2" />
+              </svg>
+            </span>
+            <span>говно2281488_конча</span>
+          </div>
+          <p class="brand-sub">Чтоза беспредел</p>
+        </div>
+
+        <div class="search">
+          <input id="search" type="search" placeholder="Найти трек или исполнителя" autocomplete="off" />
+        </div>
+
+        <div class="lib-caption">
+          <span>Музыка ибать</span>
+          <span id="song-count" class="lib-count"></span>
+        </div>
+
+        <div class="song-list" id="song-list" aria-label="Список треков"></div>
+      </aside>
+
+      <main class="stage">
+        <section class="now" aria-label="Сейчас играет">
+          <p class="eyebrow" id="np-label">Ничего не играет</p>
+          <div class="cover cover--big" id="cover-big">
+            <img id="cover-big-img" alt="" hidden />
+            <span class="cover-init" id="cover-big-init">♪</span>
+          </div>
+          <div class="now-meta">
+            <h1 id="np-title">газяву выбери да</h1>
+            <p id="np-artist">где музло уебище</p>
+          </div>
+        </section>
+
+        <section class="lyrics-panel" aria-label="Текст песни">
+          <div class="lyrics-head">
+            <span>слава но не мерлоу</span>
+            <span class="lyrics-status" id="lrc-status"></span>
+          </div>
+          <div class="lyrics" id="lyrics">
+            <div class="lyrics-inner" id="lyrics-inner"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="player">
+        <div class="player-track">
+          <div class="cover cover--mini" id="mini-cover">
+            <img id="mini-cover-img" alt="" hidden />
+            <span class="cover-init" id="mini-cover-init">♪</span>
+          </div>
+          <div class="player-track-text">
+            <span class="p-title" id="mini-title">нету музыки брат</span>
+            <span class="p-artist" id="mini-artist"></span>
+          </div>
+        </div>
+
+        <div class="player-center">
+          <div class="controls">
+            <button class="icon-btn" id="btn-shuffle" type="button" aria-label="Перемешать" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="m21 3-8 8" />
+                <path d="M16 21h5v-5" />
+                <path d="m21 21-5-5" />
+                <path d="m3 3 5.5 5.5" />
+                <path d="m3 21 6.5-6.5" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-prev" type="button" aria-label="Предыдущий трек">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="19 20 9 12 19 4 19 20" />
+                <line x1="5" y1="19" x2="5" y2="5" />
+              </svg>
+            </button>
+            <button class="play-btn" id="btn-play" type="button" aria-label="Играть">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="7 4 20 12 7 20 7 4" fill="currentColor" stroke="none" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none" />
+                <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-next" type="button" aria-label="Следующий трек">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4" />
+                <line x1="19" y1="5" x2="19" y2="19" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-repeat" type="button" aria-label="Повтор" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m17 2 4 4-4 4" />
+                <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+                <path d="m7 22-4-4 4-4" />
+                <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+              </svg>
+              <span class="repeat-badge" aria-hidden="true">1</span>
+            </button>
+          </div>
+
+          <div class="seek-row">
+            <span class="time" id="cur-time">0:00</span>
+            <input
+              class="range"
+              id="seek"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              step="1"
+              aria-label="Позиция трека"
+            />
+            <span class="time" id="dur-time">0:00</span>
+          </div>
+        </div>
+
+        <div class="player-right">
+          <button class="icon-btn" id="btn-mute" type="button" aria-label="Выключить звук">
+            <svg class="icon-vol" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M19 5a10 10 0 0 1 0 14" />
+            </svg>
+            <svg class="icon-mute" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+            </svg>
+          </button>
+          <input
+            class="range range--vol"
+            id="volume"
+            type="range"
+            min="0"
+            max="100"
+            value="100"
+            step="1"
+            aria-label="Громкость"
+          />
+        </div>
+      </footer>
+    </div>
+
+    <audio id="audio" preload="metadata"></audio>
+    <script src="songs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
